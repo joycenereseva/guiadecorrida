@@ -362,7 +362,34 @@
       height: 100%; background: var(--olive);
       width: 0%; transition: width .1s linear;
     }
+
+    html.auth-pending { visibility: hidden; }
+    .nav-exit {
+      font-size: 10px; color: var(--olive-light); background: none; border: none;
+      cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; padding: 0;
+      transition: color .2s;
+    }
+    .nav-exit:hover { color: var(--cream); }
   </style>
+  <script src="js/auth.js"></script>
+  <script>
+    document.documentElement.classList.add('auth-pending');
+    GuiaAuth.checkAccess().then(function (ok) {
+      if (!ok) {
+        window.location.replace('acesso.html');
+        return;
+      }
+      document.documentElement.classList.remove('auth-pending');
+      document.addEventListener('DOMContentLoaded', function () {
+        var session = GuiaAuth.getSession();
+        var nomeInput = document.getElementById('cf-nome');
+        if (session && session.aluno && nomeInput && !nomeInput.value) {
+          nomeInput.value = session.aluno;
+        }
+      });
+    });
+  </script>
 </head>
 <body>
 
@@ -383,6 +410,7 @@
     <a href="#borg">Borg</a>
     <a href="#alerta">Alerta</a>
     <a href="#confirm">Confirmação</a>
+    <button class="nav-exit" type="button" onclick="GuiaAuth.clearSession(); window.location.href='acesso.html';">Sair</button>
   </div>
 </nav>
 
