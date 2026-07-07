@@ -1,7 +1,7 @@
 (function (global) {
   var REPO_OWNER = 'joycenereseva';
   var REPO_NAME = 'guiadecorrida';
-  var FILE_PATH = 'codigos.json';
+  var FILE_PATH = 'students.json';
   var BRANCH = 'main';
   var TOKEN_KEY = 'guia_github_token';
 
@@ -33,13 +33,13 @@
     };
   }
 
-  function publishCodigos(codigos) {
+  function publishStudents(allowed) {
     var token = getToken();
     if (!token) {
       return Promise.reject(new Error('no_token'));
     }
 
-    var payload = JSON.stringify({ codigos: codigos }, null, 2) + '\n';
+    var payload = JSON.stringify({ allowed: allowed }, null, 2) + '\n';
     var apiUrl = 'https://api.github.com/repos/' + REPO_OWNER + '/' + REPO_NAME + '/contents/' + FILE_PATH;
 
     return fetch(apiUrl + '?ref=' + BRANCH, {
@@ -56,7 +56,7 @@
       })
       .then(function (file) {
         var body = {
-          message: 'Atualizar códigos de acesso',
+          message: 'Atualizar codigos de acesso das alunas',
           content: toBase64(payload),
           branch: BRANCH
         };
@@ -98,7 +98,7 @@
     getToken: getToken,
     setToken: setToken,
     hasToken: hasToken,
-    publishCodigos: publishCodigos,
+    publishStudents: publishStudents,
     testToken: testToken
   };
 })(window);

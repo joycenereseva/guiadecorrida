@@ -16,171 +16,33 @@
       --ink: #1A1A1A;
       --ink-soft: #444444;
       --red: #C0392B;
-      --amber: #B7791F;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      background: #F5F5F5;
-      color: var(--ink);
-      min-height: 100vh;
-    }
-
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: #F5F5F5; color: var(--ink); min-height: 100vh; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      margin-bottom: 6px;
-    }
-
+    h1 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 6px; }
     .sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 1.5rem; line-height: 1.55; }
-
-    .card {
-      background: var(--cream);
-      border: 1px solid rgba(0,0,0,0.07);
-      border-radius: 14px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
-    }
-
-    .card h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--olive);
-      margin-bottom: 1rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: 6px;
-    }
-
-    input {
-      width: 100%;
-      border: 1px solid #D8D8D8;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
+    .card { background: var(--cream); border: 1px solid rgba(0,0,0,0.07); border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+    .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--olive); margin-bottom: 1rem; }
+    label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+    input { width: 100%; border: 1px solid #D8D8D8; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
     input:focus { outline: 2px solid rgba(77,184,150,0.35); border-color: var(--olive); }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
+    .btn { border: none; border-radius: 8px; padding: 11px 16px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
     .btn-primary { background: var(--olive); color: #fff; }
     .btn-primary:hover { background: #3AA880; }
     .btn-dark { background: var(--olive-dark); color: #fff; }
-    .btn-dark:hover { background: #0A0E14; }
     .btn-danger { background: #FDF5F4; color: var(--red); border: 1px solid #F0C8C2; }
-    .btn-danger:hover { background: #FCEAE8; }
-
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1rem; }
-
-    .code-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .code-item {
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .code-item.inactive { opacity: 0.55; background: #FAFAFA; }
-
-    .code-main strong {
-      display: block;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-    }
-
-    .code-main span {
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 20px;
-      margin-left: 6px;
-    }
-
-    .badge.ok { background: #D4F0E6; color: #2A6B52; }
-    .badge.expired { background: #FFF4E5; color: var(--amber); }
-    .badge.revoked { background: #FDF5F4; color: var(--red); }
-
-    .empty {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--ink-soft);
-      font-size: 14px;
-    }
-
-    .notice {
-      background: var(--olive-pale);
-      border-left: 3px solid var(--olive);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #2A6B52;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
+    .code-list { display: flex; flex-direction: column; gap: 8px; }
+    .code-item { border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .code-item strong { font-size: 15px; letter-spacing: 0.04em; }
+    .empty { text-align: center; padding: 2rem 1rem; color: var(--ink-soft); font-size: 14px; }
+    .notice { background: var(--olive-pale); border-left: 3px solid var(--olive); border-radius: 0 8px 8px 0; padding: 12px 14px; font-size: 13px; color: #2A6B52; line-height: 1.6; margin-bottom: 1rem; }
     .pin-wrap { max-width: 320px; margin: 4rem auto; }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--red);
-    }
-
+    .msg { margin-top: 10px; font-size: 13px; color: var(--red); }
     .msg.ok { color: #2A6B52; }
-
     .hidden { display: none; }
-
-    .token-status {
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-
+    .token-status { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
     .token-status.ok { color: #2A6B52; }
   </style>
 </head>
@@ -188,31 +50,29 @@
   <div class="wrap">
     <div id="pin-screen" class="pin-wrap card">
       <h1>Área da profissional</h1>
-      <p class="sub">Digite sua senha de administradora para gerenciar os códigos de acesso.</p>
+      <p class="sub">Digite sua senha para gerenciar os códigos de acesso do guia de cardio.</p>
       <label for="pin">Senha</label>
       <input type="password" id="pin" placeholder="Senha de administradora">
       <div class="actions">
         <button class="btn btn-primary" id="btn-pin" type="button">Entrar</button>
-        <a class="btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;">Voltar ao acesso</a>
+        <a class="btn" href="index.html">Voltar ao guia</a>
       </div>
       <p class="msg hidden" id="pin-msg"></p>
     </div>
 
     <div id="admin-screen" class="hidden">
-      <h1>Códigos de acesso</h1>
-      <p class="sub">Crie códigos para cada aluna. O acesso vale até a data de validade ou até você remover o código.</p>
+      <h1>Códigos de acesso — Cardio</h1>
+      <p class="sub">Mesmo sistema do guia de medidas. Cada aluna recebe um código para abrir o guia do Teste de Conconi.</p>
 
-      <div class="notice" id="publish-notice">
-        Ao salvar, os códigos são publicados automaticamente no site. Na primeira vez, configure seu token do GitHub abaixo.
+      <div class="notice">
+        Adicione ou remova códigos e clique em <strong>Salvar e publicar</strong>. Para remover o acesso de uma aluna, exclua o código da lista.
       </div>
 
       <div class="card" id="token-card">
         <h2>Publicação automática</h2>
         <p class="sub" style="margin-bottom: 1rem;">
-          Crie um token em
-          <a href="https://github.com/settings/tokens?type=beta" target="_blank">GitHub → Settings → Tokens</a>
-          com permissão de <strong>Contents: Read and write</strong> neste repositório.
-          Cole aqui uma única vez — fica salvo só no seu navegador.
+          Na primeira vez, cole seu token do GitHub com permissão <strong>Contents: Read and write</strong> no repositório.
+          <a href="https://github.com/settings/tokens?type=beta" target="_blank">Criar token</a>
         </p>
         <label for="github-token">Token do GitHub</label>
         <input type="password" id="github-token" placeholder="ghp_... ou github_pat_...">
@@ -225,47 +85,34 @@
 
       <div class="card">
         <h2>Novo código</h2>
-        <div class="grid">
-          <div>
-            <label for="novo-codigo">Código</label>
-            <input type="text" id="novo-codigo" placeholder="Ex.: MARIA-2026" autocapitalize="characters">
-          </div>
-          <div>
-            <label for="novo-aluno">Nome da aluna (opcional)</label>
-            <input type="text" id="novo-aluno" placeholder="Ex.: Maria Silva">
-          </div>
-          <div>
-            <label for="novo-validade">Validade</label>
-            <input type="date" id="novo-validade">
-          </div>
-        </div>
+        <label for="novo-codigo">Código da aluna</label>
+        <input type="text" id="novo-codigo" placeholder="Ex: Maria01 ou Vitoria-2026">
         <div class="actions">
-          <button class="btn btn-primary" id="btn-add" type="button">Adicionar código</button>
+          <button class="btn btn-primary" id="btn-add" type="button">Adicionar</button>
         </div>
         <p class="msg hidden" id="add-msg"></p>
       </div>
 
       <div class="card">
-        <h2>Códigos cadastrados</h2>
+        <h2>Códigos autorizados</h2>
         <div class="code-list" id="code-list"></div>
       </div>
 
       <div class="actions">
         <button class="btn btn-dark" id="btn-save" type="button">Salvar e publicar</button>
         <button class="btn" id="btn-download" type="button" style="background:#EAEAEA;">Baixar backup</button>
-        <a class="btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;">Página de acesso</a>
+        <a class="btn" href="index.html">Voltar ao guia</a>
         <button class="btn btn-danger" id="btn-logout" type="button">Sair</button>
       </div>
       <p class="msg hidden" id="save-msg"></p>
     </div>
   </div>
 
-  <script src="js/auth.js"></script>
   <script src="js/publish.js"></script>
   <script>
     var ADMIN_PIN = 'joyce2026';
-    var ADMIN_KEY = 'guia_conconi_admin';
-    var codigos = [];
+    var ADMIN_KEY = 'guia_cardio_admin';
+    var allowed = [];
 
     var pinScreen = document.getElementById('pin-screen');
     var adminScreen = document.getElementById('admin-screen');
@@ -277,6 +124,10 @@
     var tokenInput = document.getElementById('github-token');
     var tokenStatus = document.getElementById('token-status');
     var btnSave = document.getElementById('btn-save');
+
+    function normalizeCode(c) {
+      return String(c || '').trim().toLowerCase().replace(/[\s\-_]+/g, '');
+    }
 
     function showPinMsg(text) {
       pinMsg.textContent = text;
@@ -296,70 +147,31 @@
 
     function updateTokenStatus() {
       if (GuiaPublish.hasToken()) {
-        tokenStatus.textContent = 'Token configurado. Pronto para publicar automaticamente.';
+        tokenStatus.textContent = 'Token configurado. Pronto para publicar.';
         tokenStatus.className = 'token-status ok';
       } else {
-        tokenStatus.textContent = 'Token não configurado. Você ainda pode baixar um backup manual.';
+        tokenStatus.textContent = 'Token não configurado. Você ainda pode baixar um backup.';
         tokenStatus.className = 'token-status';
       }
     }
 
-    function formatDateBR(iso) {
-      if (!iso) return '—';
-      var parts = iso.split('-');
-      if (parts.length !== 3) return iso;
-      return parts[2] + '/' + parts[1] + '/' + parts[0];
-    }
-
-    function codeStatus(entry) {
-      if (entry.ativo === false) return { label: 'Removido', cls: 'revoked' };
-      var today = new Date();
-      today.setHours(0, 0, 0, 0);
-      var validade = new Date(entry.validade + 'T23:59:59');
-      if (validade < today) return { label: 'Expirado', cls: 'expired' };
-      return { label: 'Ativo', cls: 'ok' };
-    }
-
     function renderList() {
-      if (!codigos.length) {
+      if (!allowed.length) {
         codeList.innerHTML = '<div class="empty">Nenhum código cadastrado ainda.</div>';
         return;
       }
-
-      codeList.innerHTML = codigos.map(function (entry, index) {
-        var status = codeStatus(entry);
-        var inactive = entry.ativo === false ? ' inactive' : '';
-        var aluno = entry.aluno ? entry.aluno : 'Sem nome';
+      codeList.innerHTML = allowed.map(function (code, index) {
         return (
-          '<div class="code-item' + inactive + '">' +
-            '<div class="code-main">' +
-              '<strong>' + entry.codigo +
-                '<span class="badge ' + status.cls + '">' + status.label + '</span>' +
-              '</strong>' +
-              '<span>' + aluno + ' · válido até ' + formatDateBR(entry.validade) + '</span>' +
-            '</div>' +
-            '<div class="actions" style="margin:0">' +
-              (entry.ativo !== false
-                ? '<button class="btn btn-danger" type="button" data-remove="' + index + '">Remover</button>'
-                : '<button class="btn btn-primary" type="button" data-restore="' + index + '">Reativar</button>') +
-            '</div>' +
+          '<div class="code-item">' +
+            '<strong>' + code + '</strong>' +
+            '<button class="btn btn-danger" type="button" data-remove="' + index + '">Remover</button>' +
           '</div>'
         );
       }).join('');
 
       codeList.querySelectorAll('[data-remove]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var i = Number(btn.getAttribute('data-remove'));
-          codigos[i].ativo = false;
-          saveLocal();
-          renderList();
-        });
-      });
-
-      codeList.querySelectorAll('[data-restore]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var i = Number(btn.getAttribute('data-restore'));
-          codigos[i].ativo = true;
+          allowed.splice(Number(btn.getAttribute('data-remove')), 1);
           saveLocal();
           renderList();
         });
@@ -367,30 +179,24 @@
     }
 
     function saveLocal() {
-      sessionStorage.setItem(ADMIN_KEY, JSON.stringify({ codigos: codigos }));
-    }
-
-    function loadLocal() {
-      var raw = sessionStorage.getItem(ADMIN_KEY);
-      if (!raw) return false;
-      try {
-        var data = JSON.parse(raw);
-        codigos = data.codigos || [];
-        return true;
-      } catch (e) {
-        return false;
-      }
+      sessionStorage.setItem(ADMIN_KEY, JSON.stringify({ allowed: allowed }));
     }
 
     function loadFromServer() {
-      return GuiaAuth.fetchCodigos().then(function (data) {
-        codigos = data.codigos || [];
-        saveLocal();
-        renderList();
-      }).catch(function () {
-        if (!loadLocal()) codigos = [];
-        renderList();
-      });
+      return fetch('students.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          allowed = (data.allowed || []).slice();
+          saveLocal();
+          renderList();
+        })
+        .catch(function () {
+          var raw = sessionStorage.getItem(ADMIN_KEY);
+          if (raw) {
+            try { allowed = JSON.parse(raw).allowed || []; } catch (e) { allowed = []; }
+          }
+          renderList();
+        });
     }
 
     function openAdmin() {
@@ -415,64 +221,47 @@
 
     document.getElementById('btn-add').addEventListener('click', function () {
       addMsg.classList.add('hidden');
-      var codigo = GuiaAuth.normalizeCode(document.getElementById('novo-codigo').value);
-      var aluno = document.getElementById('novo-aluno').value.trim();
-      var validade = document.getElementById('novo-validade').value;
-
-      if (!codigo || !validade) {
-        showAddMsg('Preencha o código e a data de validade.');
+      var code = document.getElementById('novo-codigo').value.trim();
+      if (!code) {
+        showAddMsg('Digite um código.');
         return;
       }
-
-      var exists = codigos.some(function (entry) {
-        return GuiaAuth.normalizeCode(entry.codigo) === codigo;
-      });
+      var exists = allowed.some(function (c) { return normalizeCode(c) === normalizeCode(code); });
       if (exists) {
-        showAddMsg('Já existe um código com esse identificador.');
+        showAddMsg('Este código já existe.');
         return;
       }
-
-      codigos.push({ codigo: codigo, aluno: aluno, validade: validade, ativo: true });
+      allowed.push(code);
       document.getElementById('novo-codigo').value = '';
-      document.getElementById('novo-aluno').value = '';
-      document.getElementById('novo-validade').value = '';
       saveLocal();
       renderList();
     });
 
     document.getElementById('btn-save-token').addEventListener('click', function () {
       var token = tokenInput.value.trim();
-      if (!token) {
-        tokenStatus.textContent = 'Cole o token antes de salvar.';
-        tokenStatus.className = 'token-status';
-        return;
-      }
-
+      if (!token) return;
       GuiaPublish.testToken(token).then(function () {
         GuiaPublish.setToken(token);
         tokenInput.value = '';
         updateTokenStatus();
-        showSaveMsg('Token salvo com sucesso.', true);
+        showSaveMsg('Token salvo.', true);
       }).catch(function (err) {
-        tokenStatus.textContent = 'Token inválido: ' + (err.message || 'verifique e tente novamente.');
-        tokenStatus.className = 'token-status';
+        tokenStatus.textContent = 'Token inválido: ' + (err.message || '');
       });
     });
 
     document.getElementById('btn-clear-token').addEventListener('click', function () {
       GuiaPublish.setToken('');
-      tokenInput.value = '';
       updateTokenStatus();
-      showSaveMsg('Token removido deste navegador.', true);
+      showSaveMsg('Token removido.', true);
     });
 
     function downloadBackup() {
-      var payload = JSON.stringify({ codigos: codigos }, null, 2);
-      var blob = new Blob([payload], { type: 'application/json' });
+      var blob = new Blob([JSON.stringify({ allowed: allowed }, null, 2)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var link = document.createElement('a');
       link.href = url;
-      link.download = 'codigos.json';
+      link.download = 'students.json';
       link.click();
       URL.revokeObjectURL(url);
     }
@@ -486,19 +275,19 @@
         downloadBackup();
         btnSave.disabled = false;
         btnSave.textContent = 'Salvar e publicar';
-        showSaveMsg('Token não configurado. Baixamos um backup — configure o token para publicar automaticamente.', false);
+        showSaveMsg('Token não configurado. Baixamos um backup — configure o token para publicar.', false);
         return;
       }
 
-      GuiaPublish.publishCodigos(codigos).then(function () {
+      GuiaPublish.publishStudents(allowed).then(function () {
         saveLocal();
         btnSave.disabled = false;
         btnSave.textContent = 'Salvar e publicar';
-        showSaveMsg('Códigos publicados! As alunas já podem usar em até 1 minuto.', true);
+        showSaveMsg('Códigos publicados! As alunas já podem acessar em até 1 minuto.', true);
       }).catch(function (err) {
         btnSave.disabled = false;
         btnSave.textContent = 'Salvar e publicar';
-        showSaveMsg('Erro ao publicar: ' + (err.message || 'tente novamente.'), false);
+        showSaveMsg('Erro ao publicar: ' + (err.message || ''), false);
       });
     });
 
@@ -513,13 +302,7 @@
       pinMsg.classList.add('hidden');
     });
 
-    if (sessionStorage.getItem(ADMIN_KEY + '_auth') === '1') {
-      openAdmin();
-    }
-
-    var defaultDate = new Date();
-    defaultDate.setMonth(defaultDate.getMonth() + 1);
-    document.getElementById('novo-validade').value = defaultDate.toISOString().slice(0, 10);
+    if (sessionStorage.getItem(ADMIN_KEY + '_auth') === '1') openAdmin();
   </script>
 </body>
 </html>
