@@ -3,707 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guia Teste de Conconi — Profª Joyce Neres</title>
+  <title>Acesso ao Guia — Profª Joyce Neres</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      /* Verde teal — identidade Joyce Neres */
-      --olive: #4DB896;          /* verde-teal principal */
-      --olive-dark: #0D1117;     /* fundo nav, hero, footer */
-      --olive-mid: #5EC9A4;      /* teal claro (hover) */
-      --olive-light: #4DB896;    /* teal bordas */
-      --olive-pale: #EDF7F3;     /* fundo suave teal claro */
-      --cream: #FFFFFF;          /* fundo body — branco */
-      --cream-dark: #F5F5F5;     /* fundo alternativo */
-      --beige: #E0E0E0;          /* bordas suaves */
-      --stone: #888888;          /* texto secundário */
-      --ink: #1A1A1A;            /* texto principal */
-      --ink-soft: #444444;       /* texto secundário */
-      --white: #FFFFFF;          /* cards brancos */
-      --red-alert: #C0392B;      /* alerta */
+      --olive: #4DB896;
+      --olive-dark: #0D1117;
+      --olive-pale: #EDF7F3;
+      --cream: #FFFFFF;
+      --beige: #E0E0E0;
+      --ink: #1A1A1A;
+      --ink-soft: #444444;
+      --red-alert: #C0392B;
     }
-
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      -webkit-overflow-scrolling: touch;
-      overflow-x: hidden;
       font-family: 'DM Sans', system-ui, sans-serif;
-      background: var(--cream);
+      background: var(--olive-dark);
       color: var(--ink);
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
     }
 
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--olive-dark);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 1.25rem; height: 52px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    .access-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--cream);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
     }
-    .nav-brand {
+
+    .access-header {
+      background: var(--olive-dark);
+      padding: 2rem 1.75rem 1.75rem;
+      text-align: center;
+    }
+
+    .access-brand {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 20px; color: var(--cream); letter-spacing: 0.01em;
+      font-size: 22px;
+      color: var(--cream);
       font-weight: 600;
+      margin-bottom: 4px;
     }
-    .nav-brand span { font-size: 11px; display: block; color: var(--olive-light); font-family: 'DM Sans', sans-serif; font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase; }
-    .nav-links { display: flex; gap: 1.25rem; }
-    .nav-links a { font-size: 11px; color: var(--olive-light); text-decoration: none; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--cream); }
-    @media (max-width: 540px) { .nav-links { display: none; } }
 
-    /* ── HERO ── */
-    .hero {
-      background: var(--olive-dark);
-      padding: 3rem 1.5rem 2.5rem;
-      text-align: center;
-      position: relative; overflow: hidden;
+    .access-brand span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-style: normal;
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-top: 2px;
     }
-    .hero::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-      height: 32px; background: #FFFFFF;
-      clip-path: ellipse(55% 100% at 50% 100%);
-    }
-    .hero-label {
-      display: inline-block;
-      font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--olive-light);
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(200,212,160,0.25);
-      border-radius: 20px; padding: 4px 14px; margin-bottom: 16px;
-    }
-    .hero h1 {
+
+    .access-header h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(26px, 6vw, 38px);
-      color: var(--cream); font-weight: 700;
-      line-height: 1.15; margin-bottom: 10px;
-    }
-    .hero h1 span { color: var(--olive-light); }
-    .hero p {
-      font-size: 14px; color: var(--beige); line-height: 1.6;
-      max-width: 420px; margin: 0 auto 0;
+      font-size: 22px;
+      color: var(--cream);
+      margin-top: 1.25rem;
+      line-height: 1.3;
     }
 
-    /* ── WRAPPER ── */
-    .wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-
-    /* ── SECTION TITLE ── */
-    .sec-title {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 16px; margin-top: 2.25rem;
-    }
-    .sec-title-line { flex: 1; height: 1px; background: rgba(0,0,0,0.1); }
-    .sec-title span {
-      font-size: 15px; font-weight: 700; letter-spacing: 0.01em;
-      text-transform: none; color: var(--olive);
-      white-space: nowrap;
-      font-family: 'Playfair Display', serif;
+    .access-header p {
+      font-size: 13px;
+      color: var(--beige);
+      margin-top: 8px;
+      line-height: 1.55;
     }
 
-    /* ── CARD ── */
-    .card {
-      background: var(--white);
-      border: 1px solid rgba(0,0,0,0.07);
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    .access-body {
+      padding: 1.75rem;
     }
 
-    /* ── ROW ── */
-    .row {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
+    .field-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 8px;
     }
-    .row:last-child { border-bottom: none; padding-bottom: 0; }
-    .num {
-      min-width: 28px; height: 28px; border-radius: 50%;
-      background: var(--olive); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
-    }
-    .txt { font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
-    .txt b { color: var(--ink); font-weight: 600; }
 
-    /* ── TIP ── */
-    .tip {
-      background: var(--olive-pale);
-      border-left: 3px solid var(--olive);
-      border-radius: 0 8px 8px 0;
-      padding: 10px 14px; margin-bottom: 10px;
-    }
-    .tip p { font-size: 13px; color: #2A6B52; line-height: 1.6; }
-
-    /* ── PHASE TABLE ── */
-    .phase-wrap {
-      border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(0,0,0,0.08);
-      margin-bottom: 10px;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
-    }
-    .phase-head {
-      background: var(--olive-pale);
-      padding: 9px 16px;
-      border-bottom: 1px solid rgba(77,184,150,0.3);
-    }
-    .phase-head p {
-      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #2A6B52;
-    }
-    .phase-row {
-      display: flex; align-items: center;
-      background: var(--white);
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-      padding: 11px 16px; gap: 14px;
-    }
-    .phase-row:last-child { border-bottom: none; }
-    .p-min { min-width: 68px; font-size: 12px; color: var(--olive); font-weight: 600; }
-    .p-spd { min-width: 72px; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .p-note { font-size: 13px; color: var(--stone); line-height: 1.5; }
-    .phase-div { background: #0D1117; padding: 9px 16px; }
-    .phase-div p { font-size: 12px; color: var(--olive); font-weight: 500; letter-spacing: 0.04em; }
-
-    /* ── FAQ ACCORDION ── */
-    .faq-wrap { margin-bottom: 10px; }
-    .faq-item {
-      background: var(--white);
-      border: 1px solid rgba(0,0,0,0.07);
-      border-radius: 12px; margin-bottom: 8px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    }
-    .faq-q {
-      width: 100%; background: none; border: none;
+    .field-input {
+      width: 100%;
+      border: 1.5px solid rgba(77, 184, 150, 0.45);
+      border-radius: 10px;
       padding: 14px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      font-size: 14px; font-weight: 500; color: var(--ink);
-      text-align: left; gap: 12px;
-    }
-    .faq-q:hover { background: var(--olive-pale); }
-    .faq-icon {
-      min-width: 22px; height: 22px; border-radius: 50%;
+      font-size: 16px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
       background: var(--olive-pale);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px; color: var(--olive); transition: transform .25s; flex-shrink: 0;
-    }
-    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--olive); color: #fff; }
-    .faq-a {
-      max-height: 0; overflow: hidden;
-      transition: max-height .3s ease, padding .3s ease;
-      font-size: 13.5px; color: var(--ink-soft); line-height: 1.65;
-      padding: 0 16px;
-      border-top: 0px solid var(--beige);
-    }
-    .faq-item.open .faq-a {
-      max-height: 200px;
-      padding: 12px 16px 14px;
-      border-top: 1px solid var(--beige);
-    }
-    .faq-a b { color: var(--olive); font-weight: 600; }
-
-    /* ── MOBILE TOUCH ── */
-    @media (max-width: 600px) {
-      .txt { font-size: 15px; }
-      .p-note { font-size: 14px; }
-      .phase-div p { font-size: 13px; }
-      .borg-dsc { font-size: 13px; }
-      .stop-list li { font-size: 15px; line-height: 2.3; }
-      .confirm-txt { font-size: 14px; }
-      .confirm-check label { font-size: 14px; }
-      .tip p { font-size: 14px; }
-      .borg-note p { font-size: 14px; }
-      .faq-q { font-size: 15px; min-height: 52px; }
-      .faq-a { font-size: 14.5px; }
-      .btn-confirm, .btn-pdf { font-size: 16px; padding: 16px; min-height: 52px; }
-      .confirm-field { font-size: 16px; padding: 10px 0; }
-      .num { min-width: 30px; height: 30px; font-size: 13px; }
-      .row { padding: 12px 0; gap: 14px; }
-      .card { padding: 1rem 1rem; }
-      .wrap { padding: 1.5rem 0.85rem 3rem; }
-      .hero { padding: 2.5rem 1.25rem 2.5rem; }
-      .borg-score { min-width: 52px; font-size: 19px; }
+      outline: none;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: border-color .15s;
     }
 
-    /* ── BORG ── */
-    .borg-wrap {
-      border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(0,0,0,0.07);
-      margin-bottom: 10px;
+    .field-input:focus {
+      border-color: var(--olive);
+      background: #fff;
     }
-    .borg-row { display: flex; align-items: stretch; }
-    .borg-score {
-      min-width: 56px; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700; color: #fff; padding: 0 8px;
-    }
-    .borg-body { flex: 1; padding: 11px 14px; border-left: 1px solid rgba(255,255,255,0.15); }
-    .borg-ttl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #fff; margin-bottom: 2px; }
-    .borg-dsc { font-size: 12px; color: rgba(255,255,255,0.87); line-height: 1.5; }
-    .borg-note { background: var(--olive-pale); padding: 11px 16px; border-top: 1px solid rgba(77,184,150,0.3); }
-    .borg-note-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #2A6B52; margin-bottom: 4px; }
-    .borg-note p { font-size: 13px; color: #2A6B52; line-height: 1.6; }
 
-    /* ── STOP ── */
-    .stop-card {
+    .field-input::placeholder {
+      text-transform: none;
+      letter-spacing: normal;
+      color: #7ABBA5;
+    }
+
+    .btn-enter {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 14px;
+      background: var(--olive);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-enter:hover { background: #3AA880; }
+    .btn-enter:disabled { opacity: 0.65; cursor: wait; }
+
+    .msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .msg.error {
+      display: block;
       background: #FDF5F4;
       border: 1px solid #F0C8C2;
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
-      margin-bottom: 10px;
-    }
-    .stop-ttl {
-      font-size: 12px; font-weight: 700; color: var(--red-alert);
-      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
-    }
-    .stop-list { list-style: none; }
-    .stop-list li { font-size: 14px; color: var(--ink-soft); line-height: 2.1; }
-    .stop-list li::before { content: "·"; margin-right: 8px; color: var(--stone); font-size: 16px; }
-
-    /* ── CONFIRM ── */
-    .confirm-wrap {
-      background: var(--olive-pale);
-      border: 1px solid rgba(77,184,150,0.35);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-top: 2rem;
-    }
-    .confirm-lbl {
-      font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--olive); margin-bottom: 8px;
-    }
-    .confirm-txt { font-size: 13px; color: #2A6B52; line-height: 1.8; margin-bottom: 18px; }
-    .confirm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-    @media (max-width: 420px) { .confirm-grid { grid-template-columns: 1fr; } }
-    .confirm-field-lbl { font-size: 10px; color: var(--olive); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; display: block; }
-    .confirm-field {
-      border: none; border-bottom: 1.5px solid rgba(77,184,150,0.5);
-      background: transparent; color: var(--ink);
-      font-size: 14px; padding: 6px 0; outline: none;
-      width: 100%; font-family: 'DM Sans', sans-serif;
-    }
-    .confirm-field::placeholder { color: #7ABBA5; }
-    .confirm-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-    .confirm-check input { margin-top: 3px; accent-color: var(--olive); width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
-    .confirm-check label { font-size: 13px; color: var(--ink-soft); line-height: 1.6; cursor: pointer; }
-    .btn-confirm {
-      width: 100%; padding: 14px;
-      background: var(--olive); border: none; border-radius: 10px;
-      color: #fff; font-size: 14px; font-weight: 700;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      margin-top: 6px; letter-spacing: 0.02em;
-      transition: background .15s;
-    }
-    .btn-confirm:hover { background: #3AA880; }
-    .confirm-ok { display: none; margin-top: 16px; }
-    .ok-msg {
-      background: #D4F0E6; border: 1px solid rgba(77,184,150,0.4);
-      border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;
-    }
-    .ok-msg p { font-size: 13px; color: #2A6B52; line-height: 1.6; }
-    .pdf-box {
-      background: #fff; border: 1px solid rgba(77,184,150,0.3);
-      border-radius: 10px; padding: 14px 16px;
-    }
-    .pdf-box-ttl { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive); margin-bottom: 6px; }
-    .pdf-box p { font-size: 13px; color: #2A6B52; line-height: 1.6; margin-bottom: 12px; }
-    .btn-pdf {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 13px;
-      background: var(--olive-dark); border: none; border-radius: 10px;
-      color: var(--white); font-size: 14px; font-weight: 600;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      transition: background .15s;
-    }
-    .btn-pdf:hover { background: #0A0E14; }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--olive-dark);
-      text-align: center; padding: 2rem 1rem;
-      margin-top: 2rem;
-    }
-    footer p { font-size: 12px; color: var(--beige); line-height: 1.8; }
-    footer a { color: var(--olive-light); text-decoration: none; }
-    footer .ft-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 16px; color: var(--cream); margin-bottom: 4px;
-    }
-    footer .ft-hash { color: var(--olive-light); font-weight: 600; font-size: 13px; }
-
-    /* ── BACK TO TOP ── */
-    .back-top {
-      position: fixed; bottom: 22px; right: 18px; z-index: 200;
-      width: 46px; height: 46px; border-radius: 50%;
-      background: var(--olive); color: #fff;
-      border: 2px solid rgba(77,184,150,0.4);
-      font-size: 18px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
-      opacity: 0; pointer-events: none;
-      transition: opacity .3s;
-    }
-    .back-top.visible { opacity: 1; pointer-events: all; }
-    .back-top:active { background: var(--olive); transform: scale(0.95); }
-
-    /* ── PROGRESS BAR ── */
-    .progress-bar {
-      position: fixed; top: 52px; left: 0; right: 0; z-index: 99;
-      height: 3px; background: rgba(0,0,0,0.06);
-    }
-    .progress-fill {
-      height: 100%; background: var(--olive);
-      width: 0%; transition: width .1s linear;
+      color: var(--red-alert);
     }
 
-    html.auth-pending { visibility: hidden; }
-    .nav-exit {
-      font-size: 10px; color: var(--olive-light); background: none; border: none;
-      cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase;
-      font-family: 'DM Sans', sans-serif; font-weight: 500; padding: 0;
-      transition: color .2s;
+    .msg.success {
+      display: block;
+      background: #D4F0E6;
+      border: 1px solid rgba(77, 184, 150, 0.4);
+      color: #2A6B52;
     }
-    .nav-exit:hover { color: var(--cream); }
+
+    .access-footer {
+      padding: 0 1.75rem 1.75rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .access-footer a {
+      color: var(--olive);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .admin-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #9AA0A6;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .admin-link:hover { color: var(--olive); }
   </style>
+</head>
+<body>
+  <div class="access-card">
+    <div class="access-header">
+      <div class="access-brand">JN <span>Profª Joyce Neres</span></div>
+      <h1>Guia do Teste de Conconi</h1>
+      <p>Digite o código de acesso que você recebeu para entrar no guia.</p>
+    </div>
+
+    <form class="access-body" id="access-form">
+      <label class="field-lbl" for="codigo">Código de acesso</label>
+      <input
+        class="field-input"
+        type="text"
+        id="codigo"
+        name="codigo"
+        placeholder="Ex.: MARIA-2026"
+        autocomplete="off"
+        autocapitalize="characters"
+        required
+      >
+      <button class="btn-enter" type="submit" id="btn-enter">Entrar no guia</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+
+    <div class="access-footer">
+      O código é válido até a data definida pela profissional ou até ser removido.<br>
+      Dúvidas? <a href="https://www.instagram.com/joyceneresef/" target="_blank">Fale com a Joyce</a><br>
+      <a class="admin-link" href="admin.html">Gerenciar códigos</a>
+    </div>
+  </div>
+
   <script src="js/auth.js"></script>
   <script>
-    document.documentElement.classList.add('auth-pending');
+    var form = document.getElementById('access-form');
+    var input = document.getElementById('codigo');
+    var msg = document.getElementById('msg');
+    var btn = document.getElementById('btn-enter');
+
+    function showMsg(text, type) {
+      msg.textContent = text;
+      msg.className = 'msg ' + type;
+    }
+
+    function clearMsg() {
+      msg.textContent = '';
+      msg.className = 'msg';
+    }
+
     GuiaAuth.checkAccess().then(function (ok) {
-      if (!ok) {
-        window.location.replace('acesso.html');
+      if (ok) window.location.replace('guia.html');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearMsg();
+
+      var code = input.value.trim();
+      if (!code) {
+        showMsg('Digite seu código de acesso.', 'error');
         return;
       }
-      document.documentElement.classList.remove('auth-pending');
-      document.addEventListener('DOMContentLoaded', function () {
-        var session = GuiaAuth.getSession();
-        var nomeInput = document.getElementById('cf-nome');
-        if (session && session.aluno && nomeInput && !nomeInput.value) {
-          nomeInput.value = session.aluno;
+
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+
+      GuiaAuth.validateCode(code).then(function (result) {
+        if (!result.valid) {
+          showMsg(GuiaAuth.reasonMessage(result.reason), 'error');
+          btn.disabled = false;
+          btn.textContent = 'Entrar no guia';
+          return;
         }
+
+        GuiaAuth.saveSession(result.entry);
+        showMsg('Acesso liberado! Redirecionando...', 'success');
+        setTimeout(function () {
+          window.location.replace('guia.html');
+        }, 500);
+      }).catch(function () {
+        showMsg('Não foi possível verificar o código. Tente novamente em instantes.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Entrar no guia';
       });
     });
   </script>
-</head>
-<body>
-
-<!-- PROGRESS BAR -->
-<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
-
-<!-- BACK TO TOP -->
-<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-brand">
-    JN <span>Profª Joyce Neres</span>
-  </div>
-  <div class="nav-links">
-    <a href="#antes">Antes</a>
-    <a href="#como">Como funciona</a>
-    <a href="#borg">Borg</a>
-    <a href="#alerta">Alerta</a>
-    <a href="#confirm">Confirmação</a>
-    <button class="nav-exit" type="button" onclick="GuiaAuth.clearSession(); window.location.href='acesso.html';">Sair</button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-label">Teste de Avaliação Física</div>
-  <h1>Seu Guia para o<br><span>Teste de Conconi</span><br>na Esteira</h1>
-  <p>Leia com atenção antes do dia do teste.<br>Cada detalhe aqui faz diferença no resultado.</p>
-</div>
-
-<div class="wrap">
-
-  <!-- 24H ANTES -->
-  <div id="antes">
-    <div class="sec-title"><div class="sec-title-line"></div><span>24 horas antes</span><div class="sec-title-line"></div></div>
-    <div class="card">
-      <div class="row"><div class="num">1</div><div class="txt">Evite exercícios <b>moderados a intensos</b> nas 24h anteriores ao teste.</div></div>
-      <div class="row"><div class="num">2</div><div class="txt">Reduza ou evite <b>café, energéticos e outros estimulantes</b> nas 24h antes.</div></div>
-      <div class="row"><div class="num">3</div><div class="txt">Durma bem. A qualidade do sono interfere diretamente na sua frequência cardíaca.</div></div>
-    </div>
-  </div>
-
-  <!-- DIA DO TESTE -->
-  <div>
-    <div class="sec-title"><div class="sec-title-line"></div><span>No dia do teste</span><div class="sec-title-line"></div></div>
-    <div class="card">
-      <div class="row"><div class="num">1</div><div class="txt">Use <b>roupas confortáveis e tênis adequado</b> para corrida em esteira.</div></div>
-      <div class="row"><div class="num">2</div><div class="txt"><b>Não faça o teste em jejum.</b> Última refeição com pelo menos 2 horas de antecedência, nada pesado.</div></div>
-      <div class="row"><div class="num">3</div><div class="txt">Chegue com o <b>relógio esportivo carregado</b> e configurado para monitorar a frequência cardíaca em tempo real.</div></div>
-      <div class="row"><div class="num">4</div><div class="txt">Coloque o sensor de FC corretamente e <b>confirme que está registrando antes de subir na esteira.</b></div></div>
-    </div>
-  </div>
-
-  <!-- COMO FUNCIONA -->
-  <div id="como">
-    <div class="sec-title"><div class="sec-title-line"></div><span>Como o teste funciona</span><div class="sec-title-line"></div></div>
-
-    <div class="phase-wrap">
-      <div class="phase-head"><p>Fase 1 — Aquecimento (6 minutos)</p></div>
-      <div class="phase-row"><span class="p-min">0 – 3 min</span><span class="p-spd">5,0 km/h</span><span class="p-note">Caminhada leve, só para entrar no ritmo.</span></div>
-      <div class="phase-row"><span class="p-min">3 – 6 min</span><span class="p-spd">6,0 km/h</span><span class="p-note">Aumenta a passada, ainda no conforto. Sem pressa.</span></div>
-      <div class="phase-div"><p>Ao completar 6 minutos, o teste começa de verdade.</p></div>
-      <div class="phase-head" style="border-top:none;"><p>Fase 2 — Teste (você aumenta a velocidade a cada minuto)</p></div>
-      <div class="phase-row"><span class="p-min">A cada 1 min</span><span class="p-spd">+ 0,5 km/h</span><span class="p-note">Você mesma aumenta a esteira. A velocidade de início será definida comigo antes do teste.</span></div>
-    </div>
-
-    <div class="card">
-      <div class="row"><div class="num">1</div><div class="txt">Ao final de cada minuto, <b>responda ao meu comando</b> informando a escala de Borg e a FC que aparece no relógio.</div></div>
-      <div class="row"><div class="num">2</div><div class="txt">Continue até não conseguir mais manter o ritmo com boa forma. <b>Você pode parar a qualquer momento,</b> isso não invalida o teste.</div></div>
-    </div>
-
-    <div class="tip"><p>Não se preocupe em memorizar as velocidades agora. No dia do teste, eu te oriento passo a passo em tempo real.</p></div>
-
-    <!-- FAQ -->
-    <div class="sec-title" style="margin-top:1.25rem;"><div class="sec-title-line"></div><span>Dúvidas frequentes</span><div class="sec-title-line"></div></div>
-    <div class="faq-wrap">
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Minha esteira não tem inclinação
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-a">
-          Sem problema. <b>Aumente a velocidade a cada 2 minutos</b> em vez de 1. O protocolo se adapta, o que importa é manter o esforço progressivo e registrar a FC corretamente a cada estágio.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BORG -->
-  <div id="borg">
-    <div class="sec-title"><div class="sec-title-line"></div><span>Escala de Borg</span><div class="sec-title-line"></div></div>
-    <div class="borg-wrap">
-      <div class="borg-row" style="background:#B03020;"><div class="borg-score">10</div><div class="borg-body"><p class="borg-ttl">Esforço máximo</p><p class="borg-dsc">Quase impossível continuar. Completamente sem fôlego, incapaz de falar.</p></div></div>
-      <div class="borg-row" style="background:#D4611A;"><div class="borg-score">9</div><div class="borg-body"><p class="borg-ttl">Muito difícil</p><p class="borg-dsc">Mal consigo respirar. Falo apenas algumas palavras.</p></div></div>
-      <div class="borg-row" style="background:#E09010;"><div class="borg-score">7–8</div><div class="borg-body"><p class="borg-ttl">Atividade vigorosa</p><p class="borg-dsc">No limite do desconfortável. Consigo falar uma frase curta.</p></div></div>
-      <div class="borg-row" style="background:#3A7D44;"><div class="borg-score">4–6</div><div class="borg-body"><p class="borg-ttl">Atividade moderada</p><p class="borg-dsc">Respiro profundo, mas consigo manter uma conversa curta.</p></div></div>
-      <div class="borg-row" style="background:#2471A3;"><div class="borg-score">2–3</div><div class="borg-body"><p class="borg-ttl">Atividade leve</p><p class="borg-dsc">Parece que dá pra manter por horas. Fácil de respirar e conversar.</p></div></div>
-      <div class="borg-row" style="background:#717D7E;"><div class="borg-score">1</div><div class="borg-body"><p class="borg-ttl">Muito leve</p><p class="borg-dsc">Quase nenhum esforço, mais do que dormir ou ver TV.</p></div></div>
-      <div class="borg-note">
-        <p class="borg-note-lbl">Você usará no dia do teste</p>
-        <p>Durante o teste, vou te enviar um comando a cada minuto. Você me responde com dois dados: o número da escala de Borg e a FC que aparece no relógio. Simples assim.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- SINAIS DE ALERTA -->
-  <div id="alerta">
-    <div class="sec-title"><div class="sec-title-line"></div><span>Sinais de alerta</span><div class="sec-title-line"></div></div>
-    <div class="stop-card">
-      <p class="stop-ttl">⚠ Interrompa imediatamente o teste se sentir</p>
-      <ul class="stop-list">
-        <li>Tontura ou visão turva</li>
-        <li>Dor ou pressão no peito</li>
-        <li>Falta de ar desproporcional ao esforço</li>
-        <li>Enjoo ou qualquer desconforto fora do normal</li>
-      </ul>
-    </div>
-    <div class="tip"><p>Cansaço e desconforto muscular são esperados e normais. O que não é normal é dor, tontura ou falta de ar excessiva. Na dúvida, para e me avisa.</p></div>
-  </div>
-
-  <!-- CONFIRMAÇÃO -->
-  <div id="confirm" class="confirm-wrap">
-    <p class="confirm-lbl">Confirmação de ciência</p>
-    <p class="confirm-txt">Antes de começarmos, preciso que você confirme que leu e entendeu tudo. Isso faz parte do meu cuidado com a sua segurança. Você está em boas mãos.</p>
-    <div class="confirm-grid">
-      <div>
-        <label class="confirm-field-lbl" for="cf-nome">Nome completo</label>
-        <input class="confirm-field" type="text" placeholder="Seu nome" id="cf-nome">
-      </div>
-      <div>
-        <label class="confirm-field-lbl" for="cf-data">Data</label>
-        <input class="confirm-field" type="text" placeholder="dd/mm/aaaa" id="cf-data">
-      </div>
-    </div>
-    <div class="confirm-check"><input type="checkbox" id="c1"><label for="c1">Recebi e li todas as orientações necessárias para a realização do teste.</label></div>
-    <div class="confirm-check"><input type="checkbox" id="c2"><label for="c2">Estou ciente de que toda atividade física envolve riscos e que os sinais de alerta foram devidamente explicados.</label></div>
-    <div class="confirm-check"><input type="checkbox" id="c3"><label for="c3">Passei pela avaliação inicial com minha profissional e estou apta a realizar o teste.</label></div>
-    <div class="confirm-check"><input type="checkbox" id="c4"><label for="c4">Me comprometo a seguir as orientações corretamente e a comunicar qualquer desconforto durante o teste.</label></div>
-    <button class="btn-confirm" onclick="confirmar()">Confirmar ciência</button>
-
-    <div class="confirm-ok" id="confirm-ok">
-      <div class="ok-msg"><p>Tudo certo! Suas confirmações foram registradas. Baixe o PDF abaixo e envie para a Joyce pelo WhatsApp.</p></div>
-      <div class="pdf-box">
-        <p class="pdf-box-ttl">Comprovante de confirmação</p>
-        <p>Clique no botão abaixo para baixar o PDF e enviar para a Joyce pelo WhatsApp.</p>
-        <button class="btn-pdf" onclick="gerarPDF()">↓ Baixar PDF da confirmação</button>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /wrap -->
-
-<!-- FOOTER -->
-<footer>
-  <p class="ft-name">Profª Joyce Neres</p>
-  <p>A profissional que te guia no caminho de volta para si mesma.</p>
-  <br>
-  <p class="ft-hash">#VAMOSJUNTAS</p>
-  <br>
-  <p><a href="https://www.instagram.com/joyceneresef/" target="_blank">@joyceneresef</a></p>
-  <br>
-  <p style="font-size:11px; color:#7A8C4E;">© 2026 PROFª JOYCE NERES</p>
-</footer>
-
-<script>
-  function toggleFaq(btn) {
-    var item = btn.closest('.faq-item');
-    item.classList.toggle('open');
-  }
-
-  var dadosConfirm = {};
-
-  function confirmar() {
-    var nome = document.getElementById('cf-nome').value.trim();
-    var data = document.getElementById('cf-data').value.trim();
-    var checks = ['c1','c2','c3','c4'].map(function(id){ return document.getElementById(id).checked; });
-    if (!nome || !data) { alert('Por favor, preencha seu nome e a data.'); return; }
-    if (checks.includes(false)) { alert('Por favor, marque todos os itens antes de confirmar.'); return; }
-    dadosConfirm = { nome: nome, data: data };
-    document.getElementById('confirm-ok').style.display = 'block';
-    document.querySelector('.btn-confirm').style.display = 'none';
-    ['cf-nome','cf-data','c1','c2','c3','c4'].forEach(function(id){ document.getElementById(id).disabled = true; });
-    document.getElementById('confirm-ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  // Scroll interativo: progress bar + back to top
-  var backTop = document.getElementById('backTop');
-  var progress = document.getElementById('progress');
-  window.addEventListener('scroll', function() {
-    var scrollY = window.scrollY || window.pageYOffset;
-    var docH = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docH > 0 ? (scrollY / docH * 100) : 0;
-    progress.style.width = pct + '%';
-    if (scrollY > 300) { backTop.classList.add('visible'); }
-    else { backTop.classList.remove('visible'); }
-  }, { passive: true });
-
-  function gerarPDF() {
-    var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-    var verde   = [58, 68, 37];
-    var verdeM  = [92, 107, 58];
-    var bgVerde = [239, 243, 228];
-    var creme   = [245, 240, 232];
-    var beige   = [197, 192, 182];
-    var ink     = [42, 42, 36];
-    var branco  = [253, 252, 248];
-
-    // Header
-    doc.setFillColor(verde[0], verde[1], verde[2]);
-    doc.rect(0, 0, 210, 44, 'F');
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
-    doc.setTextColor(creme[0], creme[1], creme[2]);
-    doc.text('Profa Joyce Neres', 20, 16);
-    doc.setFont('helvetica', 'italic'); doc.setFontSize(9);
-    doc.setTextColor(beige[0], beige[1], beige[2]);
-    doc.text('A profissional que te guia no caminho de volta para si mesma', 20, 23);
-    doc.setDrawColor(verdeM[0], verdeM[1], verdeM[2]);
-    doc.setLineWidth(0.6); doc.line(20, 27, 56, 27);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
-    doc.setTextColor(200, 212, 160);
-    doc.text('CONFIRMACAO DE CIENCIA', 20, 36);
-
-    // Body bg
-    doc.setFillColor(bgVerde[0], bgVerde[1], bgVerde[2]);
-    doc.rect(0, 44, 210, 253, 'F');
-
-    var y = 56;
-
-    // Dados
-    doc.setFillColor(branco[0], branco[1], branco[2]);
-    doc.roundedRect(15, y, 180, 26, 3, 3, 'F');
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-    doc.setTextColor(100, 105, 85);
-    doc.text('NOME', 22, y + 7);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
-    doc.setTextColor(ink[0], ink[1], ink[2]);
-    doc.text(dadosConfirm.nome, 22, y + 17);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-    doc.setTextColor(100, 105, 85);
-    doc.text('DATA', 148, y + 7);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
-    doc.setTextColor(ink[0], ink[1], ink[2]);
-    doc.text(dadosConfirm.data, 148, y + 17);
-    y += 36;
-
-    // Título
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-    doc.setTextColor(verde[0], verde[1], verde[2]);
-    doc.text('Itens confirmados', 15, y); y += 8;
-
-    var itens = [
-      'Recebi e li todas as orientacoes necessarias para a realizacao do teste.',
-      'Estou ciente de que toda atividade fisica envolve riscos e que os sinais de alerta foram devidamente explicados.',
-      'Passei pela avaliacao inicial com minha profissional e estou apta a realizar o teste.',
-      'Me comprometo a seguir as orientacoes corretamente e a comunicar qualquer desconforto durante o teste.'
-    ];
-
-    itens.forEach(function(item) {
-      var linhas = doc.splitTextToSize(item, 152);
-      var h = Math.max(18, linhas.length * 6 + 8);
-      doc.setFillColor(branco[0], branco[1], branco[2]);
-      doc.roundedRect(15, y, 180, h, 3, 3, 'F');
-      doc.setFillColor(verdeM[0], verdeM[1], verdeM[2]);
-      doc.circle(25, y + h/2, 4, 'F');
-      doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-      doc.text('v', 23.2, y + h/2 + 1.8);
-      doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
-      doc.setTextColor(ink[0], ink[1], ink[2]);
-      doc.text(linhas, 34, y + 7);
-      y += h + 5;
-    });
-
-    y += 4;
-    doc.setFillColor(verde[0], verde[1], verde[2]);
-    doc.roundedRect(15, y, 180, 26, 4, 4, 'F');
-    doc.setTextColor(200, 212, 160); doc.setFont('helvetica','bold'); doc.setFontSize(8);
-    doc.text('PROFISSIONAL RESPONSAVEL', 25, y + 8);
-    doc.setTextColor(creme[0], creme[1], creme[2]); doc.setFontSize(12);
-    doc.text('Profa Joyce Neres', 25, y + 17);
-    doc.setFontSize(8); doc.setFont('helvetica','italic');
-    doc.setTextColor(beige[0], beige[1], beige[2]);
-    doc.text('JN Consultoria de Treino', 25, y + 23);
-
-    var ts = 'Gerado em ' + new Date().toLocaleDateString('pt-BR') + ' as ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-    doc.setTextColor(120, 120, 110);
-    doc.text(ts, 15, 287);
-
-    doc.save('confirmacao-' + dadosConfirm.nome.replace(/\s+/g,'-').toLowerCase() + '.pdf');
-  }
-
-  // ── SCROLL REVEAL ──
-  var revealEls = document.querySelectorAll(
-    '.card, .phase-wrap, .faq-wrap, .borg-wrap, .stop-card, .tip, .confirm-wrap, .sec-title'
-  );
-
-  revealEls.forEach(function(el) {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(28px)';
-    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
-  });
-
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  revealEls.forEach(function(el) { observer.observe(el); });
-</script>
 </body>
 </html>

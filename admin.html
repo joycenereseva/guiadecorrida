@@ -170,7 +170,18 @@
       color: var(--red);
     }
 
+    .msg.ok { color: #2A6B52; }
+
     .hidden { display: none; }
+
+    .token-status {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .token-status.ok { color: #2A6B52; }
   </style>
 </head>
 <body>
@@ -182,6 +193,7 @@
       <input type="password" id="pin" placeholder="Senha de administradora">
       <div class="actions">
         <button class="btn btn-primary" id="btn-pin" type="button">Entrar</button>
+        <a class="btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;">Voltar ao acesso</a>
       </div>
       <p class="msg hidden" id="pin-msg"></p>
     </div>
@@ -190,8 +202,25 @@
       <h1>Códigos de acesso</h1>
       <p class="sub">Crie códigos para cada aluna. O acesso vale até a data de validade ou até você remover o código.</p>
 
-      <div class="notice">
-        Depois de adicionar ou remover códigos, clique em <strong>Salvar e baixar codigos.json</strong> e substitua o arquivo no site (GitHub) para que as mudanças entrem em vigor para todas as alunas.
+      <div class="notice" id="publish-notice">
+        Ao salvar, os códigos são publicados automaticamente no site. Na primeira vez, configure seu token do GitHub abaixo.
+      </div>
+
+      <div class="card" id="token-card">
+        <h2>Publicação automática</h2>
+        <p class="sub" style="margin-bottom: 1rem;">
+          Crie um token em
+          <a href="https://github.com/settings/tokens?type=beta" target="_blank">GitHub → Settings → Tokens</a>
+          com permissão de <strong>Contents: Read and write</strong> neste repositório.
+          Cole aqui uma única vez — fica salvo só no seu navegador.
+        </p>
+        <label for="github-token">Token do GitHub</label>
+        <input type="password" id="github-token" placeholder="ghp_... ou github_pat_...">
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-save-token" type="button">Salvar token</button>
+          <button class="btn btn-danger" id="btn-clear-token" type="button">Remover token</button>
+        </div>
+        <p class="token-status" id="token-status">Token não configurado.</p>
       </div>
 
       <div class="card">
@@ -222,13 +251,17 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn-dark" id="btn-save" type="button">Salvar e baixar codigos.json</button>
+        <button class="btn btn-dark" id="btn-save" type="button">Salvar e publicar</button>
+        <button class="btn" id="btn-download" type="button" style="background:#EAEAEA;">Baixar backup</button>
+        <a class="btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;">Página de acesso</a>
         <button class="btn btn-danger" id="btn-logout" type="button">Sair</button>
       </div>
+      <p class="msg hidden" id="save-msg"></p>
     </div>
   </div>
 
   <script src="js/auth.js"></script>
+  <script src="js/publish.js"></script>
   <script>
     var ADMIN_PIN = 'joyce2026';
     var ADMIN_KEY = 'guia_conconi_admin';
@@ -239,7 +272,11 @@
     var pinInput = document.getElementById('pin');
     var pinMsg = document.getElementById('pin-msg');
     var addMsg = document.getElementById('add-msg');
+    var saveMsg = document.getElementById('save-msg');
     var codeList = document.getElementById('code-list');
+    var tokenInput = document.getElementById('github-token');
+    var tokenStatus = document.getElementById('token-status');
+    var btnSave = document.getElementById('btn-save');
 
     function showPinMsg(text) {
       pinMsg.textContent = text;
@@ -249,6 +286,22 @@
     function showAddMsg(text) {
       addMsg.textContent = text;
       addMsg.classList.remove('hidden');
+    }
+
+    function showSaveMsg(text, ok) {
+      saveMsg.textContent = text;
+      saveMsg.className = ok ? 'msg ok' : 'msg';
+      saveMsg.classList.remove('hidden');
+    }
+
+    function updateTokenStatus() {
+      if (GuiaPublish.hasToken()) {
+        tokenStatus.textContent = 'Token configurado. Pronto para publicar automaticamente.';
+        tokenStatus.className = 'token-status ok';
+      } else {
+        tokenStatus.textContent = 'Token não configurado. Você ainda pode baixar um backup manual.';
+        tokenStatus.className = 'token-status';
+      }
     }
 
     function formatDateBR(iso) {
@@ -343,6 +396,7 @@
     function openAdmin() {
       pinScreen.classList.add('hidden');
       adminScreen.classList.remove('hidden');
+      updateTokenStatus();
       loadFromServer();
     }
 
@@ -386,7 +440,33 @@
       renderList();
     });
 
-    document.getElementById('btn-save').addEventListener('click', function () {
+    document.getElementById('btn-save-token').addEventListener('click', function () {
+      var token = tokenInput.value.trim();
+      if (!token) {
+        tokenStatus.textContent = 'Cole o token antes de salvar.';
+        tokenStatus.className = 'token-status';
+        return;
+      }
+
+      GuiaPublish.testToken(token).then(function () {
+        GuiaPublish.setToken(token);
+        tokenInput.value = '';
+        updateTokenStatus();
+        showSaveMsg('Token salvo com sucesso.', true);
+      }).catch(function (err) {
+        tokenStatus.textContent = 'Token inválido: ' + (err.message || 'verifique e tente novamente.');
+        tokenStatus.className = 'token-status';
+      });
+    });
+
+    document.getElementById('btn-clear-token').addEventListener('click', function () {
+      GuiaPublish.setToken('');
+      tokenInput.value = '';
+      updateTokenStatus();
+      showSaveMsg('Token removido deste navegador.', true);
+    });
+
+    function downloadBackup() {
       var payload = JSON.stringify({ codigos: codigos }, null, 2);
       var blob = new Blob([payload], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -395,7 +475,34 @@
       link.download = 'codigos.json';
       link.click();
       URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btn-save').addEventListener('click', function () {
+      saveMsg.classList.add('hidden');
+      btnSave.disabled = true;
+      btnSave.textContent = 'Publicando...';
+
+      if (!GuiaPublish.hasToken()) {
+        downloadBackup();
+        btnSave.disabled = false;
+        btnSave.textContent = 'Salvar e publicar';
+        showSaveMsg('Token não configurado. Baixamos um backup — configure o token para publicar automaticamente.', false);
+        return;
+      }
+
+      GuiaPublish.publishCodigos(codigos).then(function () {
+        saveLocal();
+        btnSave.disabled = false;
+        btnSave.textContent = 'Salvar e publicar';
+        showSaveMsg('Códigos publicados! As alunas já podem usar em até 1 minuto.', true);
+      }).catch(function (err) {
+        btnSave.disabled = false;
+        btnSave.textContent = 'Salvar e publicar';
+        showSaveMsg('Erro ao publicar: ' + (err.message || 'tente novamente.'), false);
+      });
     });
+
+    document.getElementById('btn-download').addEventListener('click', downloadBackup);
 
     document.getElementById('btn-logout').addEventListener('click', function () {
       sessionStorage.removeItem(ADMIN_KEY + '_auth');
