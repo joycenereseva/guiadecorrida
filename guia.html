@@ -590,56 +590,84 @@
 
   function gerarPDF() {
     var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-    var verde   = [58, 68, 37];
-    var verdeM  = [92, 107, 58];
-    var bgVerde = [239, 243, 228];
-    var creme   = [245, 240, 232];
-    var beige   = [197, 192, 182];
-    var ink     = [42, 42, 36];
-    var branco  = [253, 252, 248];
+
+    var teal      = [77, 184, 150];
+    var tealMid   = [94, 201, 164];
+    var dark      = [13, 17, 23];
+    var pale      = [237, 247, 243];
+    var white     = [255, 255, 255];
+    var ink       = [26, 26, 26];
+    var inkSoft   = [68, 68, 68];
+    var stone     = [136, 136, 136];
+    var beige     = [224, 224, 224];
+    var pageH = 297;
+    var footerH = 24;
+    var prof = 'Prof\u00aa Joyce Neres';
+
+    function txt(str) {
+      return String(str)
+        .replace(/ã/g, 'a').replace(/á/g, 'a').replace(/à/g, 'a').replace(/â/g, 'a')
+        .replace(/é/g, 'e').replace(/ê/g, 'e')
+        .replace(/í/g, 'i')
+        .replace(/ó/g, 'o').replace(/ô/g, 'o')
+        .replace(/ú/g, 'u')
+        .replace(/ç/g, 'c');
+    }
 
     // Header
-    doc.setFillColor(verde[0], verde[1], verde[2]);
-    doc.rect(0, 0, 210, 44, 'F');
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
-    doc.setTextColor(creme[0], creme[1], creme[2]);
-    doc.text('Profa Joyce Neres', 20, 16);
-    doc.setFont('helvetica', 'italic'); doc.setFontSize(9);
+    doc.setFillColor(dark[0], dark[1], dark[2]);
+    doc.rect(0, 0, 210, 48, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(white[0], white[1], white[2]);
+    doc.text(prof, 20, 18);
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(9);
     doc.setTextColor(beige[0], beige[1], beige[2]);
-    doc.text('A profissional que te guia no caminho de volta para si mesma', 20, 23);
-    doc.setDrawColor(verdeM[0], verdeM[1], verdeM[2]);
-    doc.setLineWidth(0.6); doc.line(20, 27, 56, 27);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
-    doc.setTextColor(200, 212, 160);
-    doc.text('CONFIRMACAO DE CIENCIA', 20, 36);
+    doc.text(txt('A profissional que te guia no caminho de volta para si mesma'), 20, 26);
+    doc.setDrawColor(teal[0], teal[1], teal[2]);
+    doc.setLineWidth(0.8);
+    doc.line(20, 30, 52, 30);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(teal[0], teal[1], teal[2]);
+    doc.text(txt('CONFIRMACAO DE CIENCIA'), 20, 40);
 
-    // Body bg
-    doc.setFillColor(bgVerde[0], bgVerde[1], bgVerde[2]);
-    doc.rect(0, 44, 210, 253, 'F');
+    // Body background
+    doc.setFillColor(pale[0], pale[1], pale[2]);
+    doc.rect(0, 48, 210, pageH - 48 - footerH, 'F');
 
-    var y = 56;
+    var y = 60;
 
-    // Dados
-    doc.setFillColor(branco[0], branco[1], branco[2]);
-    doc.roundedRect(15, y, 180, 26, 3, 3, 'F');
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-    doc.setTextColor(100, 105, 85);
-    doc.text('NOME', 22, y + 7);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+    // Nome e data
+    doc.setFillColor(white[0], white[1], white[2]);
+    doc.setDrawColor(teal[0], teal[1], teal[2]);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(15, y, 180, 28, 3, 3, 'FD');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(teal[0], teal[1], teal[2]);
+    doc.text('NOME', 22, y + 8);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
     doc.setTextColor(ink[0], ink[1], ink[2]);
-    doc.text(dadosConfirm.nome, 22, y + 17);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-    doc.setTextColor(100, 105, 85);
-    doc.text('DATA', 148, y + 7);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+    doc.text(txt(dadosConfirm.nome), 22, y + 18);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(teal[0], teal[1], teal[2]);
+    doc.text('DATA', 148, y + 8);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
     doc.setTextColor(ink[0], ink[1], ink[2]);
-    doc.text(dadosConfirm.data, 148, y + 17);
-    y += 36;
+    doc.text(txt(dadosConfirm.data), 148, y + 18);
+    y += 38;
 
-    // Título
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-    doc.setTextColor(verde[0], verde[1], verde[2]);
-    doc.text('Itens confirmados', 15, y); y += 8;
+    // Titulo itens
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(teal[0], teal[1], teal[2]);
+    doc.text('Itens confirmados', 15, y);
+    y += 8;
 
     var itens = [
       'Recebi e li todas as orientacoes necessarias para a realizacao do teste.',
@@ -648,38 +676,69 @@
       'Me comprometo a seguir as orientacoes corretamente e a comunicar qualquer desconforto durante o teste.'
     ];
 
-    itens.forEach(function(item) {
-      var linhas = doc.splitTextToSize(item, 152);
-      var h = Math.max(18, linhas.length * 6 + 8);
-      doc.setFillColor(branco[0], branco[1], branco[2]);
-      doc.roundedRect(15, y, 180, h, 3, 3, 'F');
-      doc.setFillColor(verdeM[0], verdeM[1], verdeM[2]);
-      doc.circle(25, y + h/2, 4, 'F');
-      doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-      doc.text('v', 23.2, y + h/2 + 1.8);
-      doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
-      doc.setTextColor(ink[0], ink[1], ink[2]);
-      doc.text(linhas, 34, y + 7);
+    itens.forEach(function (item) {
+      var linhas = doc.splitTextToSize(txt(item), 148);
+      var h = Math.max(18, linhas.length * 5.5 + 10);
+      doc.setFillColor(white[0], white[1], white[2]);
+      doc.setDrawColor(220, 220, 220);
+      doc.setLineWidth(0.2);
+      doc.roundedRect(15, y, 180, h, 3, 3, 'FD');
+      doc.setFillColor(teal[0], teal[1], teal[2]);
+      doc.circle(25, y + h / 2, 4, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text('v', 23.4, y + h / 2 + 1.6);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(inkSoft[0], inkSoft[1], inkSoft[2]);
+      doc.text(linhas, 34, y + 8);
       y += h + 5;
     });
 
-    y += 4;
-    doc.setFillColor(verde[0], verde[1], verde[2]);
-    doc.roundedRect(15, y, 180, 26, 4, 4, 'F');
-    doc.setTextColor(200, 212, 160); doc.setFont('helvetica','bold'); doc.setFontSize(8);
-    doc.text('PROFISSIONAL RESPONSAVEL', 25, y + 8);
-    doc.setTextColor(creme[0], creme[1], creme[2]); doc.setFontSize(12);
-    doc.text('Profa Joyce Neres', 25, y + 17);
-    doc.setFontSize(8); doc.setFont('helvetica','italic');
+    y += 6;
+
+    // Box profissional
+    doc.setFillColor(dark[0], dark[1], dark[2]);
+    doc.roundedRect(15, y, 180, 28, 4, 4, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(teal[0], teal[1], teal[2]);
+    doc.text('PROFISSIONAL RESPONSAVEL', 25, y + 9);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(white[0], white[1], white[2]);
+    doc.text(prof, 25, y + 18);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
     doc.setTextColor(beige[0], beige[1], beige[2]);
-    doc.text('JN Consultoria de Treino', 25, y + 23);
+    doc.text('JN Consultoria de Treino', 25, y + 24);
 
-    var ts = 'Gerado em ' + new Date().toLocaleDateString('pt-BR') + ' as ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-    doc.setTextColor(120, 120, 110);
-    doc.text(ts, 15, 287);
+    // Footer fixo
+    var footerY = pageH - footerH;
+    doc.setFillColor(dark[0], dark[1], dark[2]);
+    doc.rect(0, footerY, 210, footerH, 'F');
 
-    doc.save('confirmacao-' + dadosConfirm.nome.replace(/\s+/g,'-').toLowerCase() + '.pdf');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(white[0], white[1], white[2]);
+    doc.text(prof, 15, footerY + 10);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(beige[0], beige[1], beige[2]);
+    var footerLine1 = 'JN Consultoria de Treino \u00b7 Educacao Fisica \u00b7 CREF 022609-G/BA';
+    var footerLine2 = 'Uso exclusivo do(a) aluno(a)';
+    doc.text(footerLine1, 210 - 15, footerY + 8, { align: 'right' });
+    doc.text(footerLine2, 210 - 15, footerY + 14, { align: 'right' });
+
+    var ts = 'Gerado em ' + new Date().toLocaleDateString('pt-BR') + ' as ' +
+      new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    doc.setFontSize(7);
+    doc.setTextColor(stone[0], stone[1], stone[2]);
+    doc.text(ts, 15, footerY + 19);
+
+    doc.save('confirmacao-' + dadosConfirm.nome.replace(/\s+/g, '-').toLowerCase() + '.pdf');
   }
 
   // ── SCROLL REVEAL ──
