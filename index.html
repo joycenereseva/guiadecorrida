@@ -91,6 +91,32 @@
       max-width: 420px; margin: 0 auto 0;
     }
 
+    /* ── INTRO — ENTENDA O SEU TESTE ── */
+    .intro-section {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 14px;
+      padding: 1.35rem 1.35rem 1.25rem;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+    .intro-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700;
+      color: var(--olive); text-align: center;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .intro-section p {
+      font-size: 14px; line-height: 1.7;
+      color: var(--ink-soft); margin-bottom: 0.85rem;
+    }
+    .intro-section p:last-child { margin-bottom: 0; }
+    .intro-section strong {
+      color: var(--ink); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+
     /* ── WRAPPER ── */
     .wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 3rem; }
 
@@ -482,6 +508,7 @@
     JN <span>Consultoria de Treino</span>
   </div>
   <div class="nav-links">
+    <a href="#entenda">Entenda</a>
     <a href="#antes">Antes</a>
     <a href="#como">Como funciona</a>
     <a href="#borg">Borg</a>
@@ -499,6 +526,18 @@
 </div>
 
 <div class="wrap">
+
+  <!-- ENTENDA O SEU TESTE -->
+  <div id="entenda">
+    <section class="intro-section">
+      <h2>Entenda o seu teste</h2>
+      <p>O Teste de Conconi é uma avaliação de corrida, na esteira, em que você aumenta a intensidade aos poucos, de forma monitorada.</p>
+      <p>O objetivo é encontrar o ponto em que o esforço fica pesado demais para o corpo sustentar por muito tempo — o chamado limiar anaeróbico.</p>
+      <p>Esse resultado define suas zonas de treino (aeróbico, limiar e alta intensidade).</p>
+      <p>E isso contribui para a prescrição <strong>respeitando sua individualidade e necessidade</strong>, evitando overtraining ou treino em intensidade insuficiente.</p>
+      <p>É a base para ajustar sua periodização e acompanhar sua evolução.</p>
+    </section>
+  </div>
 
   <!-- 24H ANTES -->
   <div id="antes">
@@ -531,7 +570,7 @@
       <div class="phase-row"><span class="p-min">3 – 6 min</span><span class="p-spd">6,0 km/h</span><span class="p-note">Aumenta a passada, ainda no conforto. Sem pressa.</span></div>
       <div class="phase-div"><p>Ao completar 6 minutos, o teste começa de verdade.</p></div>
       <div class="phase-head" style="border-top:none;"><p>Fase 2 — Teste (você aumenta a velocidade a cada minuto)</p></div>
-      <div class="phase-row"><span class="p-min">A cada 1 min</span><span class="p-spd">+ 0,5 km/h</span><span class="p-note">Você mesma aumenta a esteira. A velocidade de início será definida comigo antes do teste.</span></div>
+      <div class="phase-row"><span class="p-min">A cada 1 min</span><span class="p-spd">+ 1 km/h</span><span class="p-note">Você mesma aumenta a esteira. A velocidade de início será definida comigo antes do teste.</span></div>
     </div>
 
     <div class="card">
@@ -913,7 +952,7 @@
 
   // ── SCROLL REVEAL ──
   var revealEls = document.querySelectorAll(
-    '.card, .phase-wrap, .faq-wrap, .borg-wrap, .stop-card, .tip, .confirm-wrap, .sec-title'
+    '.intro-section, .card, .phase-wrap, .faq-wrap, .borg-wrap, .stop-card, .tip, .confirm-wrap, .sec-title'
   );
 
   revealEls.forEach(function(el) {
