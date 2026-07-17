@@ -62,7 +62,7 @@
     /* ── HERO ── */
     .hero {
       background: var(--olive-dark);
-      padding: 3rem 1.5rem 2.5rem;
+      padding: 2.75rem 1.5rem 2.25rem;
       text-align: center;
       position: relative; overflow: hidden;
     }
@@ -77,17 +77,17 @@
       text-transform: uppercase; color: var(--olive-light);
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(200,212,160,0.25);
-      border-radius: 20px; padding: 4px 14px; margin-bottom: 16px;
+      border-radius: 20px; padding: 4px 14px; margin-bottom: 12px;
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(26px, 6vw, 38px);
       color: var(--cream); font-weight: 700;
-      line-height: 1.15; margin-bottom: 10px;
+      line-height: 1.02; margin-bottom: 8px;
     }
     .hero h1 span { color: var(--olive-light); }
     .hero p {
-      font-size: 14px; color: var(--beige); line-height: 1.6;
+      font-size: 14px; color: var(--beige); line-height: 1.35;
       max-width: 420px; margin: 0 auto 0;
     }
 
@@ -288,7 +288,7 @@
       .row { padding: 12px 0; gap: 14px; }
       .card { padding: 1rem 1rem; }
       .wrap { padding: 1.5rem 0.85rem 3rem; }
-      .hero { padding: 2.5rem 1.25rem 2.5rem; }
+      .hero { padding: 2.25rem 1.25rem 2rem; }
       .borg-score { min-width: 52px; font-size: 19px; }
     }
 
@@ -627,7 +627,16 @@
           <div class="faq-icon">+</div>
         </button>
         <div class="faq-a">
-          Sem problema. <b>Aumente a velocidade a cada 2 minutos</b> em vez de 1. O protocolo se adapta, o que importa é manter o esforço progressivo e registrar a FC corretamente a cada estágio.
+          Sem problema. <b>Mantenha o teste no formato original</b>, aumentando a velocidade a cada 1 minuto. O que importa é manter o esforço progressivo e registrar os dados corretamente a cada estágio.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Não tenho relógio de FC
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">
+          Sem problema. <b>Usaremos a escala de Borg</b> para acompanhar seu esforço durante o teste.
         </div>
       </div>
     </div>
